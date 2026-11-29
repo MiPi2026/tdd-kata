@@ -15,10 +15,11 @@ class BugTracker:
         self._bugs = {}
         self._next_id = 1
     def report(self, title, severity="medium"):
-        bug = Bug(self._next_id, title, severity)
-        self._bugs[bug.id] = bug
-        self._next_id += 1
-        return bug.id
+        if not title.strip():
+            raise ValueError("Title cannot be empty")
+        if severity not in SEVERITIES:
+            raise ValueError("fUnknown severity: {severity}")
+        bug = Bug(self._next_id, title.strip(), severity)
     def get(self,bug_id):
         return self._bugs[bug_id]
     def close(self,bug_id):
